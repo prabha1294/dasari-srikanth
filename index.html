@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasari Srikanth | Sales & Strategy Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f2ec;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --teal: #1a4a5c;
+    --teal-light: #2d7a96;
+    --cream: #faf8f3;
+    --muted: #6b6b6b;
+    --border: rgba(201,168,76,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245,242,236,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--teal); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--ink); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(26,74,92,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .hero-name span { color: var(--teal); font-style: italic; }
+  .hero-title {
+    font-size: 1.05rem; font-weight: 300; color: var(--muted);
+    margin-bottom: 2.5rem; line-height: 1.6;
+    max-width: 420px;
+  }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-bottom: 3rem;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--teal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-top: 0.3rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--teal);
+    color: white; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--ink); color: var(--ink);
+    border-radius: 2px; background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: white; }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 3rem;
+  }
+  .hero-img-wrap {
+    position: relative;
+    width: 420px; height: 560px;
+  }
+  .hero-img-wrap::before {
+    content: '';
+    position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+    border: 2px solid var(--gold-light); border-radius: 2px;
+    z-index: 0;
+  }
+  .hero-img-wrap img {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top center;
+    border-radius: 2px;
+    filter: contrast(1.05) saturate(0.9);
+  }
+  .hero-badge {
+    position: absolute; bottom: -20px; right: -20px; z-index: 2;
+    background: var(--gold);
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+  }
+  .hero-badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: white; line-height: 1;
+  }
+  .hero-badge-txt {
+    font-size: 0.65rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: rgba(255,255,255,0.85);
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 5rem; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+    line-height: 1.15; margin-bottom: 3rem;
+  }
+
+  /* ABOUT / CONFERENCES */
+  .about {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 5rem; align-items: start;
+  }
+  .about-text p {
+    font-size: 1rem; color: var(--muted); line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .about-text strong { color: var(--ink); }
+
+  .about-skills { margin-top: 2rem; }
+  .skill-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    font-size: 0.78rem; letter-spacing: 0.05em;
+    margin: 0.3rem; border-radius: 2px;
+    color: var(--teal); background: rgba(26,74,92,0.04);
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--ink); color: white; }
+  .experience .section-title { color: white; }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: rgba(255,255,255,0.08); }
+  .exp-card {
+    background: var(--ink);
+    padding: 2.5rem; position: relative;
+    transition: background 0.3s;
+  }
+  .exp-card:hover { background: #111118; }
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--gold); letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: white;
+    margin-bottom: 0.3rem;
+  }
+  .exp-company { font-size: 0.85rem; color: var(--teal-light); margin-bottom: 1.2rem; font-weight: 500; }
+  .exp-desc { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+
+  /* GALLERY */
+  .gallery { background: var(--paper); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative; border-radius: 2px;
+    background: #e0ddd6;
+  }
+  .gallery-item:nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 2; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(2) { grid-column: 2 / 3; grid-row: 1 / 2; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(3) { grid-column: 3 / 4; grid-row: 1 / 3; }
+  .gallery-item:nth-child(4) { grid-column: 1 / 2; grid-row: 2 / 3; aspect-ratio: 4/3; }
+  .gallery-item:nth-child(5) { grid-column: 2 / 3; grid-row: 2 / 3; aspect-ratio: 4/3; }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: top;
+    transition: transform 0.5s ease, filter 0.4s;
+    filter: saturate(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.04); filter: saturate(1); }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(10,10,15,0.85));
+    padding: 2rem 1.2rem 1rem;
+    color: white; font-size: 0.78rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+  .gallery-caption strong { display: block; font-size: 0.9rem; margin-bottom: 0.2rem; }
+
+  /* ACHIEVEMENT */
+  .achievement {
+    background: var(--teal);
+    color: white;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .achievement .section-title { color: white; }
+  .achievement-text p { color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 1.2rem; }
+  .award-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 2rem; border-radius: 2px;
+    text-align: center;
+  }
+  .award-icon {
+    font-size: 3rem; margin-bottom: 1rem;
+  }
+  .award-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;
+  }
+  .award-sub { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+  .award-img-wrap {
+    position: relative; margin-top: 1.5rem; border-radius: 2px; overflow: hidden;
+    height: 280px;
+  }
+  .award-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .award-img-label {
+    position: absolute; bottom: 0.8rem; left: 50%; transform: translateX(-50%);
+    background: var(--gold); padding: 0.4rem 1rem;
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
+    white-space: nowrap; color: white; font-weight: 600;
+  }
+
+  /* CERTIFICATIONS */
+  .certifications { background: var(--cream); }
+  .cert-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .cert-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px; text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .cert-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .cert-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .cert-name {
+    font-size: 0.85rem; font-weight: 600; color: var(--ink); line-height: 1.4;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--ink); color: white;
+    text-align: center; padding: 6rem 3rem;
+  }
+  .contact .section-label { justify-content: center; }
+  .contact .section-label::before { display: none; }
+  .contact .section-title { color: white; font-size: 2.5rem; margin-bottom: 1rem; }
+  .contact-sub { color: rgba(255,255,255,0.55); margin-bottom: 3rem; font-size: 1rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 1.8rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: white; text-decoration: none; border-radius: 2px;
+    font-size: 0.85rem; transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--gold); color: var(--gold); }
+  .contact-link span { font-size: 1.1rem; }
+
+  /* FOOTER */
+  footer {
+    background: #050508; color: rgba(255,255,255,0.3);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.78rem; letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.2s; }
+  .hero-title { animation-delay: 0.3s; }
+  .hero-stats { animation-delay: 0.4s; }
+  .hero-cta { animation-delay: 0.5s; }
+  .hero-right { animation: fadeUp 0.8s 0.3s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding: 6rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(3) { grid-column: 1 / 3; }
+    .achievement { grid-template-columns: 1fr; gap: 2rem; }
+    .cert-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dasari Srikanth</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">IIT BHU · Hyderabad, India</div>
+    <h1 class="hero-name">Dasari<br><span>Srikanth</span></h1>
+    <p class="hero-title">Sales, Business Development & Strategy Leader driving global growth across Healthcare, Pharma, Life Sciences, Cloud & Digital Transformation.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">11+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Global Markets</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">B.Tech</div>
+        <div class="stat-label">Pharma Eng. IIT-BHU</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.49.17 PM.jpeg" alt="Dasari Srikanth at BioAsia">
+      <div class="hero-badge">
+        <div class="hero-badge-num">HYSEA</div>
+        <div class="hero-badge-txt">Award Winner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">Turning Strategy Into<br><em>Revenue</em></h2>
+    <div class="about-text">
+      <p>Dynamic and results-driven professional with <strong>11+ years of global experience</strong> across Healthcare, Pharma, Life Sciences, BFSI, Education, Manufacturing, and Corporate sectors.</p>
+      <p>Extensive background in selling <strong>IT Services, ERP, CRM (Salesforce), SaaS, Cloud Solutions</strong>, and Digital Transformation across US, UAE, and India markets.</p>
+      <p>Currently leading enterprise sales and GTM strategy as <strong>Head of Sales & Strategy at Inspace Technologies</strong>, Hyderabad.</p>
+    </div>
+  </div>
+  <div>
+    <div class="section-label" style="margin-top: 3.5rem;">Core Competencies</div>
+    <div class="about-skills">
+      <span class="skill-tag">Enterprise Sales</span>
+      <span class="skill-tag">GTM Strategy</span>
+      <span class="skill-tag">B2B IT Services</span>
+      <span class="skill-tag">Cloud Solutions</span>
+      <span class="skill-tag">Salesforce CRM</span>
+      <span class="skill-tag">Digital Transformation</span>
+      <span class="skill-tag">Revenue Forecasting</span>
+      <span class="skill-tag">Pipeline Management</span>
+      <span class="skill-tag">CXO Engagement</span>
+      <span class="skill-tag">Key Account Management</span>
+      <span class="skill-tag">IT Staffing</span>
+      <span class="skill-tag">ERP Solutions</span>
+      <span class="skill-tag">AI/ML Solutions</span>
+      <span class="skill-tag">Market Expansion</span>
+      <span class="skill-tag">Partner Ecosystems</span>
+      <span class="skill-tag">Project Management</span>
+      <span class="skill-tag">Demand Generation</span>
+      <span class="skill-tag">Value-Based Selling</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">Professional<br><em style="font-style:italic;color:var(--gold)">Experience</em></h2>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-period">Feb 2025 — Present</div>
+      <div class="exp-role">Head of Sales & Strategy</div>
+      <div class="exp-company">Inspace Technologies, Hyderabad</div>
+      <div class="exp-desc">Leading enterprise sales, market expansion across IT Services, SaaS, Cloud and Consulting. Building GTM strategy across US, UAE and India. Managing revenue forecasting, pipeline governance and KPI dashboards.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-period">Dec 2023 — Jan 2025</div>
+      <div class="exp-role">Sr. Business Development Manager</div>
+      <div class="exp-company">AITEK PTE LTD, Hyderabad</div>
+      <div class="exp-desc">Managed global sales for IT Staffing, Cloud and Managed Services. Built strategic partnerships with Microsoft, AWS, and Salesforce. Closed recurring staffing and T&M project contracts.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-period">Jan 2019 — Sept 2023</div>
+      <div class="exp-role">Sales & Business Development Manager</div>
+      <div class="exp-company">Accion Technologies, Hyderabad</div>
+      <div class="exp-desc">Drove B2B sales for Azure Cloud, Data Analytics, and AI/ML solutions. Grew enterprise accounts through consultative engagement. Specialized in ERP, CRM, Salesforce consulting and IT staffing sales.</div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-period">Jun 2014 — Dec 2018</div>
+      <div class="exp-role">Business Development Executive</div>
+      <div class="exp-company">Cyrrup Technologies Pvt. Ltd.</div>
+      <div class="exp-desc">Sold SaaS solutions (HIMS, HRMS, CRM), Digital Transformation and IT Services to corporate & government sectors. Contributed to expansion in healthcare and education verticals.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY / EVENTS -->
+<section class="gallery" id="events">
+  <div class="section-label">Industry Presence</div>
+  <h2 class="section-title">Events &<br><em>Networking</em></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.49.15 PM.jpeg" alt="BioAsia event" onerror="this.src='/mnt/user-data/uploads/1773565109288_WhatsApp_Image_2026-03-14_at_4_49_14_PM__2_.png'">
+      <div class="gallery-caption"><strong>BioAsia 2026</strong>Hyderabad HICC · Feb 25–26</div>
+    </div>
+    <div class="gallery-item">
+      <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.49.14 PM.jpeg" alt="BioAsia sponsors wall">
+      <div class="gallery-caption"><strong>BioAsia — Catalyst of Change</strong>Sponsor Wall · HICC</div>
+    </div>
+    <div class="gallery-item">
+      <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.49.14 PM (2).jpeg" alt="BioAsia networking">
+      <div class="gallery-caption"><strong>Networking</strong>BioAsia Industry Leaders</div>
+    </div>
+    <div class="gallery-item">
+      <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.49.16 PM (3).jpeg" alt="BioAsia discussion">
+      <div class="gallery-caption"><strong>Delegate Discussions</strong>BioAsia 2026</div>
+    </div>
+    <div class="gallery-item">
+      <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.56.57 PM.jpeg" alt="BioAsia bio stand">
+      <div class="gallery-caption"><strong>BioAsia Expo Floor</strong>HICC · Hyderabad</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENT -->
+<section class="achievement" id="awards">
+  <div class="achievement-text">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">HYSEA National<br><em>Award Winner</em></h2>
+    <p>Recognised at the prestigious <strong>32nd HYSEA National Summit & Awards 2025</strong> — one of India's most acclaimed technology industry honours, under the theme <em>"AI & Beyond: Redefining the Future."</em></p>
+    <p>This recognition reflects years of dedication to driving innovation, strategic growth, and impactful leadership in the technology and business development space.</p>
+    <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+      <span class="skill-tag" style="border-color:rgba(201,168,76,0.5);color:var(--gold-light)">Certified VSA</span>
+      <span class="skill-tag" style="border-color:rgba(201,168,76,0.5);color:var(--gold-light)">BANT Certified</span>
+      <span class="skill-tag" style="border-color:rgba(201,168,76,0.5);color:var(--gold-light)">SEO/SMO Certified</span>
+      <span class="skill-tag" style="border-color:rgba(201,168,76,0.5);color:var(--gold-light)">Salesforce Fundamentals</span>
+    </div>
+  </div>
+  <div>
+    <div class="award-box">
+      <div class="award-icon">🏆</div>
+      <div class="award-title">HYSEA National Award</div>
+      <div class="award-sub">32nd Summit & Awards 2025<br>AI & Beyond: Redefining the Future</div>
+      <div class="award-img-wrap">
+        <img src="c:\Users\DELL\Downloads\WhatsApp Image 2026-03-14 at 4.49.13 PM (1).jpeg" alt="HYSEA Award">
+        <div class="award-img-label">Award Recipient — 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certs">
+  <div class="section-label">Qualifications</div>
+  <h2 class="section-title">Education &<br><em>Certifications</em></h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">B.Tech — Pharmaceutical Engineering<br><span style="color:var(--teal);font-size:0.75rem;font-weight:700">IIT (BHU), Varanasi · 2010–2014</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-name">Certified Value Selling Associate (VSA)</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎯</div>
+      <div class="cert-name">BANT Sales Qualification Methodology</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-name">Salesforce Fundamentals Certification</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Ready to Drive<br>Growth Together?</h2>
+  <p class="contact-sub">Available for strategic roles, consulting, and high-impact partnerships across US, UAE & India.</p>
+  <div class="contact-links">
+    <a href="tel:+917057058841" class="contact-link"><span>📞</span> +91-7057058841</a>
+    <a href="tel:+919652190761" class="contact-link"><span>📱</span> +91-9652190761</a>
+    <a href="mailto:srikanthiit2014@gmail.com" class="contact-link"><span>✉️</span> srikanthiit2014@gmail.com</a>
+    <a href="#" class="contact-link"><span>📍</span> Hyderabad, India</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Dasari Srikanth · IIT BHU Alumni · Head of Sales & Strategy
+</footer>
+
+</body>
+</html>
